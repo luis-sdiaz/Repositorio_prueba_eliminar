@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Práctica - Luis</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        cardBg: '#1e293b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-darkBg text-slate-100 min-h-screen flex flex-col items-center justify-center p-6 font-sans antialiased">
+
+    <!-- Tarjeta Principal con Estilo Elegante -->
+    <main class="w-full max-w-lg bg-cardBg/80 backdrop-blur-md border border-slate-800 rounded-3xl shadow-2xl p-8 relative overflow-hidden">
+        
+        <!-- Detalle estético superior (Línea de brillo) -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+        <!-- Encabezado -->
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-2xl font-black tracking-tight text-white">TaskFlow <span class="text-indigo-400">Pro</span></h1>
+                <p class="text-xs text-slate-400 mt-1">Panel de control interactivo</p>
+            </div>
+            <span class="px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold rounded-full">
+                En Línea
+            </span>
+        </header>
+
+        <!-- Sección de Estadísticas -->
+        <section class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-2xl">
+                <span class="text-slate-400 text-xs font-medium uppercase tracking-wider">Tareas Activas</span>
+                <p id="contador" class="text-3xl font-bold text-white mt-1">0</p>
+            </div>
+            <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-2xl">
+                <span class="text-slate-400 text-xs font-medium uppercase tracking-wider">Estado del Sistema</span>
+                <p class="text-sm font-semibold text-emerald-400 mt-2 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sincronizado
+                </p>
+            </div>
+        </section>
+
+        <!-- Botón de Acción Principal -->
+        <button id="btn-accion" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg shadow-indigo-600/20 transition-all duration-300 transform active:scale-[0.98] cursor-pointer">
+            Registrar Nueva Tarea
+        </button>
+
+        <!-- Mensaje de estado dinámico -->
+        <p id="mensaje-feedback" class="text-center text-xs text-slate-400 mt-6 h-4 transition-all"></p>
+    </main>
+
+    <!-- Footer discreto -->
+    <footer class="mt-8 text-center text-xs text-slate-500">
+        Desarrollado con HTML, Tailwind CSS y JavaScript 🚀
+    </footer>
+
+    <!-- Enlace al archivo JavaScript local -->
+    <script src="script.js"></script>
+</body>
+</html>
